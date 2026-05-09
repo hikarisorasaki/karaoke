@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>일본곡 노래방 번호 검색</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>🎤 일본곡 노래방 번호 검색 (웹 초안)</h1>
+      <p>한국어 제목 2개를 곡별로 등록해 번역/표기 차이를 흡수합니다.</p>
+
+      <form method="get" class="search-form">
+        <input type="text" name="q" value="{{ query }}" placeholder="곡명/한국어 제목/가수/태그" required />
+        <label>
+          <input type="checkbox" name="all_languages" value="1" {% if not only_japanese %}checked{% endif %} />
+          모든 언어 검색
+        </label>
+        <button type="submit">검색</button>
+      </form>
+
+      {% if query and not results %}
+      <p class="empty">검색 결과가 없습니다.</p>
+      {% endif %}
+
+      {% if results %}
+      <table>
+        <thead>
+          <tr>
+            <th>원제</th>
+            <th>한국어 제목1</th>
+            <th>한국어 제목2</th>
+            <th>가수</th>
+            <th>TJ</th>
+            <th>금영</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in results %}
+          <tr>
+            <td>{{ s.title }}</td>
+            <td>{{ s.title_kr_1 }}</td>
+            <td>{{ s.title_kr_2 }}</td>
+            <td>{{ s.artist }}</td>
+            <td>{{ s.tj_number }}</td>
+            <td>{{ s.kumyoung_number }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </main>
+  </body>
+</html>
